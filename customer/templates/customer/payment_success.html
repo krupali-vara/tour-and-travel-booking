@@ -1,0 +1,149 @@
+{% extends "account/base.html" %}
+{% block content %}
+<style>
+
+  .success-wrapper {
+    max-width: 1000px;
+    margin: 80px auto;
+    background-color: #ffffff;
+    border-radius: 16px;
+    display: flex;
+    box-shadow: 0 12px 28px rgba(0, 88, 187, 0.1);
+    overflow: hidden;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .left-visual {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: #fff;
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .left-visual img {
+    width: 100px;
+    margin-bottom: 20px;
+    animation: popIn 0.5s ease-out;
+  }
+
+  .left-visual h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .left-visual p {
+    font-size: 16px;
+    text-align: center;
+    max-width: 260px;
+  }
+
+  .right-details {
+    flex: 1;
+    padding: 40px;
+  }
+
+  .booking-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .summary-box {
+    background: #f0f9ff;
+    border-left: 5px solid #3b82f6;
+    padding: 20px 30px;
+    border-radius: 12px;
+  }
+
+  .summary-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .summary-box li {
+    font-size: 17px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ccc;
+  }
+
+  .summary-box li:last-child {
+    border-bottom: none;
+  }
+
+  .summary-box strong {
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  .home-link {
+    display: block;
+    margin: 30px auto 0;
+    text-align: center;
+    padding: 12px 24px;
+    background-color: #3b82f6;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+    width: fit-content;
+  }
+
+  .home-link:hover {
+    background-color: #1d4ed8;
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @media (max-width: 768px) {
+    .success-wrapper {
+      flex-direction: column;
+    }
+
+    .left-visual, .right-details {
+      padding: 30px;
+    }
+  }
+</style>
+
+<div class="success-wrapper">
+  <!-- LEFT VISUAL PANEL -->
+  <div class="left-visual">
+    <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Success">
+    <h2>{{ success_message }}</h2>
+    <p>Your booking has been confirmed successfully!</p>
+  </div>
+
+  <!-- RIGHT BOOKING DETAILS -->
+  <div class="right-details">
+    <div class="booking-title">Booking Summary</div>
+    <div class="summary-box">
+      <ul>
+        <li><strong>Hotel:</strong> {{ booking.hotel.name }}</li>
+        <li><strong>Room Type:</strong> {{ booking.room.room_type }}</li>
+        <li><strong>Check-in:</strong> {{ booking.check_in }}</li>
+        <li><strong>Check-out:</strong> {{ booking.check_out }}</li>
+        <li><strong>Total Price:</strong> ₹{{ booking.total_price }}</li>
+      </ul>
+    </div>
+    <a href="/" class="home-link">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'account/base.html' %}
+{% load static %}
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+<style>
+.booking-container {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 2rem;
+    border-radius: 1rem;
+    max-width: 600px;
+    margin: 3rem auto;
+    text-align: center;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+}
+
+.booking-container h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e40af; /* blue-900 */
+    margin-bottom: 1.5rem;
+}
+
+.btn-link {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: #2563eb; /* blue-600 */
+    color: white;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-link:hover {
+    background-color: #1d4ed8; /* blue-700 */
+}
+</style>
+<be><br><br>
+    <div class="booking-container">
+        <h2>Book Your Hotel</h2>
+        <a href="{% url 'customer:book' %}" class="btn-link">Search Hotel</a>
+    </div>
+
+{% endblock %}

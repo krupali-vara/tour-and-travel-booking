@@ -1,0 +1,184 @@
+{% extends 'account/base.html' %}
+{% load static %}
+{% block title %}Book Your Stay{% endblock title %}
+{% block content %}
+<style>
+.booking-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.name {
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2e4ab5;
+  text-shadow: 1px 1px 1px #ddd;
+}
+
+.summary-box {
+  background: linear-gradient(145deg, #ffffff, #f1f1f1);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  margin-bottom: 25px;
+  transition: transform 0.2s ease;
+}
+
+.summary-box:hover {
+  transform: scale(1.01);
+}
+
+.summary-box h3 {
+  margin-bottom: 15px;
+  color: #007bff;
+}
+
+ul {
+  padding-left: 20px;
+  line-height: 1.8;
+  color: #444;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+form input {
+  width: 100%;
+  padding: 5px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+form input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.btn {
+  margin-top: 25px;
+  padding: 12px 25px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.price {
+  font-size: 20px;
+  color: #28a745;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.text-gray-500 {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+}
+</style>
+
+<div class="booking-container">
+  <p class="name"> {{ room.hotel.name }}</p>
+
+  <div class="summary-box">
+    <p><strong>Room Type:</strong> {{ room.room_type }}</p>
+    <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+    <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+    <p><strong>Guests:</strong> {{ booking.adults }} Adults, {{ booking.children }} Children</p>
+  </div>
+
+  <div class="summary-box">
+    <h3>Room Amenities</h3>
+    <ul>
+      <li><strong>Internet:</strong> {{ room.internet_amenities }}</li>
+      <li><strong>Food & Drink:</strong> {{ room.food_drink_amenities }}</li>
+      <li><strong>Entertainment:</strong> {{ room.entertainment_amenities }}</li>
+      <li><strong>Bedroom:</strong> {{ room.bedroom_amenities }}</li>
+    </ul>
+  </div>
+  <div class="summary-box">
+      <h3>Price Summary</h3>
+      <p><strong>Original Price:</strong> ₹{{ roomprice }}</p>
+      <p><strong>Tax:</strong> ₹{{ tax_amount }}</p>
+      <p><strong>Guests:</strong> ₹{{ guests }}</p>
+      <p><strong>Nights:</strong> ₹{{ nights }}</p>
+      <p><strong>Rooms:</strong> ₹{{ rooms }}</p>
+      <p class="price">Final Price: ₹{{ final_price }}</p>
+      <p style="font-size: 13px; color: #777;">(Original Price * Nights * Rooms + Tax)</p>
+    </div>
+
+  <div class="summary-box">
+    <h3>Guest Details</h3>
+    <form method="POST" action="">
+      {% csrf_token %}
+      <label for="fullname">Full Name *</label>
+      <input type="text" name="fullname" id="fullname" required pattern="^[A-Za-z\s]{2,}$" title="Enter at least 2 letters. No special characters or numbers.">
+
+      <label for="email">Email Address *</label>
+      <input type="email" name="email" id="email" required>
+
+      <label for="phone">Phone Number *</label>
+      <input type="tel" name="phone" id="phone" required pattern="^[6-9]\d{9}$" title="Enter a valid 10-digit Indian phone number starting with 6-9.">
+
+      <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+  </div>
+
+
+
+  {% if policy %}
+  <div class="summary-box">
+    <h3>Cancellation Policy</h3>
+    <p>{{ policy.cancellation_policy }}</p>
+    <p><strong>Check-in:</strong> {{ policy.check_in_time }}</p>
+    <p><strong>Check-out:</strong> {{ policy.check_out_time }}</p>
+    {% if policy.other_policies %}
+    <p><strong>Other Policies:</strong> {{ policy.other_policies }}</p>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="text-gray-500">No policy information available.</p>
+  {% endif %}
+</div>
+
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+  const fullName = document.getElementById("fullname").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+
+  const phonePattern = /^[6-9]\d{9}$/;
+  const namePattern = /^[A-Za-z\s]{2,}$/;
+
+  if (!namePattern.test(fullName)) {
+    alert("Please enter a valid full name (only letters and spaces, min 2 characters).”);
+    e.preventDefault();
+  } else if (!phonePattern.test(phone)) {
+    alert("Please enter a valid Indian phone number (10 digits, starts with 6-9).”);
+    e.preventDefault();
+  } else if (email === "") {
+    alert("Email cannot be empty.”);
+    e.preventDefault();
+  }
+});
+</script>
+{% endblock %}

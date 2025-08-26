@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+{% load static %}
+
+<html>
+<head>
+    <title>Seat Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+            text-align: center;
+        }
+        .flight-buttons {
+            margin-bottom: 20px;
+        }
+        .flight-buttons button {
+            padding: 10px 20px;
+            margin: 0 5px 10px 5px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .flight-buttons button.active {
+            background: #0056b3;
+        }
+        .flight-container {
+            display: none;
+        }
+        .flight-container.active {
+            display: block;
+        }
+        .plane-container {
+            background: white;
+            border-radius: 8px;
+            display: inline-block;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .plane-top,
+        .plane-bottom {
+            width: 300px;
+            margin: 10px auto;
+        }
+        .seats {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-left:123px;
+            border-left: 2.5px solid black;
+            border-right: 2.5px solid black;
+            width:384px;
+        }
+        .seat-row {
+            display: flex;
+            justify-content: center;
+            margin: 5px 0;
+        }
+
+        .aisle {
+            width: 40px;
+        }
+
+        .legend {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .legend span {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            vertical-align: middle;
+            margin-right: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .controls {
+            margin-top: 30px;
+        }
+
+        .controls button {
+            padding: 12px 20px;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        img.sticker {
+            filter: drop-shadow(0 0 0 black) drop-shadow(2px 1px 0 black) drop-shadow(-1px -1px 0 black);
+
+        }
+        img.sticker-bottom {
+            filter: drop-shadow(-1px 0 0 black) drop-shadow(2px 0 0 black) drop-shadow(0 1px 0 black);
+            margin-right:28px;
+        }
+        .flight-nav-controls {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.nav-arrow {
+    background-color: #3182ce;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    margin: 0 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: background 0.3s ease;
+}
+
+.nav-arrow:hover {
+    background-color: #2b6cb0;
+}
+.seat {
+    width: 40px;
+    height: 40px;
+    margin: 0 6px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+    border: 2px solid #888;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    background: #b2f5ea;
+    overflow: visible;
+    text-align: center;z-index: 10;
+}
+
+
+.seat.selected {
+    background: #3182ce;
+    color: white;
+}
+.seat.previously-selected {
+  background: white !important;
+  border: 2px solid black;
+  position: relative;
+  cursor: not-allowed;
+}
+
+.seat.previously-selected::after {
+  content: "✕";
+  color: black;
+  font-weight: bold;
+  position: center;
+  top: 3px;
+  left: 8px;
+  font-size: 18px;
+  user-select: none;
+}
+ </style>
+
+
+</head>
+<body>
+    <h2>Total Price: ₹<span id="total-price">{{ total_price }}</span> | Travellers: {{ total_travellers }}</h2>
+
+    <div class="flight-nav-controls">
+        <button onclick="navigateFlight(-1)" class="nav-arrow" id="prevBtn">←</button>
+        <button onclick="navigateFlight(1)" class="nav-arrow" id="nextBtn">→</button>
+    </div>
+    {% for flight in flights %}
+      <div class="flight-container" id="flight-{{ flight.id }}">
+        <h3 class="flight-title">{{ flight.flight.departure_airport.city }} → {{ flight.flight.arrival_airport.city }}</h3>
+        <h3 class="flight-title">{{ flight.departure_time }} → {{ flight.arrival_time }}</h3>
+
+        <div class="plane-container">
+          <img src="{% static 'images/flightstart.png' %}" class="sticker" alt="Plane">
+          <div class="seats">
+            {% for row_num in seat_rows %}
+              <div class="seat-row">
+                {% for seat_letter in "ABCDEF" %}
+                  {% if seat_letter == 'D' %}
+                    <div class="aisle"></div>
+                  {% else %}
+                    {% if row_num == 1 and seat_letter == 'A'  or row_num == 3 and seat_letter == 'C'%}
+                      <div class="seat previously-selected" id="{{ seat_letter }}{{ row_num }}"></div>
+                    {% else %}
+                      <div class="seat" id="{{ seat_letter }}{{ row_num }}" onclick="toggleSeat(this)" data-price="500">{{ seat_letter }}{{ row_num }}</div>
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+          <img src="{% static 'images/flightend1.png' %}" alt="Plane Bottom" class="sticker-bottom">
+        </div>
+      </div>
+    {% endfor %}
+
+    <div style="margin-top: 20px; font-size: 16px;">
+      Selected Seats: <span id="selected-seats">None</span>
+    </div>
+
+    <div class="legend">
+        <p>
+            <span style="background:#b2f5ea;"></span> Free
+            &nbsp;&nbsp;
+            <span style="background:#3182ce;"></span> Selected
+        </p>
+    </div>
+    <div class="controls">
+        <button id="continue-btn" class="btn-primary" >CONTINUE</button>
+    </div>
+
+<!-- Stripe JS -->
+<script src="https://js.stripe.com/v3/"></script>
+
+<script>
+  let currentFlightIndex = 0;
+  const flights = [...document.querySelectorAll(".flight-container")];
+  const totalTravellers = {{ total_travellers|default:1 }};
+  const selectedSeatsByFlight = {};
+  const seatPricesByFlight = {};
+  const initialTotalPrice = {{ total_price|default:0 }};
+
+  function toggleSeat(el) {
+    if (el.classList.contains("previously-selected")) return;
+
+    const container = el.closest(".flight-container");
+    const flightId = container.id;
+
+    if (!selectedSeatsByFlight[flightId]) {
+      selectedSeatsByFlight[flightId] = new Set();
+      seatPricesByFlight[flightId] = {};
+    }
+
+    const selectedSeatsCount = container.querySelectorAll(".seat.selected").length;
+    if (!el.classList.contains("selected") && selectedSeatsCount >= totalTravellers) {
+      alert(`You can only select ${totalTravellers} seat${totalTravellers > 1 ? "s" : ""} for this flight.`);
+      return;
+    }
+
+    el.classList.toggle("selected");
+
+    if (el.classList.contains("selected")) {
+      selectedSeatsByFlight[flightId].add(el.id);
+      seatPricesByFlight[flightId][el.id] = parseInt(el.getAttribute("data-price")) || 0;
+    } else {
+      selectedSeatsByFlight[flightId].delete(el.id);
+      delete seatPricesByFlight[flightId][el.id];
+    }
+
+    updateSelectedSeatsDisplay(flightId);
+    updateTotalPrice();
+  }
+
+  function updateSelectedSeatsDisplay(flightId) {
+    const selectedSeatsSpan = document.getElementById("selected-seats");
+    if (!selectedSeatsSpan) return;
+    const seats = Array.from(selectedSeatsByFlight[flightId] || []).sort();
+    selectedSeatsSpan.textContent = seats.length ? seats.join(", ") : "None";
+  }
+
+  function updateTotalPrice() {
+    let total = initialTotalPrice;
+    for (const flightId in seatPricesByFlight) {
+      for (const seatId in seatPricesByFlight[flightId]) {
+        total += seatPricesByFlight[flightId][seatId];
+      }
+    }
+
+    const totalPriceElem = document.getElementById("total-price");
+    if (totalPriceElem) {
+      totalPriceElem.textContent = total;
+    }
+  }
+
+  function showFlightAtIndex(index) {
+    if (index < 0 || index >= flights.length) return;
+    flights.forEach((f, i) => f.classList.toggle("active", i === index));
+    currentFlightIndex = index;
+
+    const currentFlightId = flights[index].id;
+    updateSelectedSeatsDisplay(currentFlightId);
+    updateTotalPrice();
+  }
+
+  function navigateFlight(direction) {
+    const newIndex = currentFlightIndex + direction;
+    if (newIndex >= 0 && newIndex < flights.length) {
+      showFlightAtIndex(newIndex);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    showFlightAtIndex(0);
+    updateTotalPrice();
+  });
+
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let cookie of cookies) {
+        const trimmed = cookie.trim();
+        if (trimmed.startsWith(name + '=')) {
+          cookieValue = decodeURIComponent(trimmed.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  // ✅ Continue button click
+  document.getElementById("continue-btn").addEventListener("click", async () => {
+  let allSeatsSelected = true;
+  const selectedSeatsByFlightObj = {};
+
+  for (const flight of flights) {
+    const flightId = flight.id;
+    const seats = selectedSeatsByFlight[flightId];
+    if (!seats || seats.size < totalTravellers) {
+      allSeatsSelected = false;
+      break;
+    } else {
+      selectedSeatsByFlightObj[flightId] = Array.from(seats);
+    }
+  }
+
+  if (!allSeatsSelected) {
+    alert("Please select seats for all flights before continuing.");
+    return;
+  }
+
+  let total = initialTotalPrice;
+  for (const flightId in seatPricesByFlight) {
+    for (const seatId in seatPricesByFlight[flightId]) {
+      total += seatPricesByFlight[flightId][seatId];
+    }
+  }
+
+  try {
+    const response = await fetch("/flight/create-checkout-session/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken")
+      },
+      body: JSON.stringify({
+        selected_seats_by_flight: selectedSeatsByFlightObj,
+        total_price: total
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.id) {
+      // Make sure STRIPE_PUBLIC_KEY is correctly passed and NOT empty
+      const stripe = Stripe("{{ STRIPE_PUBLIC_KEY }}");
+      stripe.redirectToCheckout({ sessionId: data.id });
+    } else {
+      alert("Checkout session failed: " + (data.error || "Unknown error"));
+    }
+  } catch (error) {
+    alert("Failed to start Stripe checkout: " + error.message);
+  }
+});
+
+</script>
+
+
+</body>
+</html>

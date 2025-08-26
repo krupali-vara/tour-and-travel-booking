@@ -1,0 +1,93 @@
+{% extends 'account/base.html' %}
+{% load static %}
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+
+<style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f7f7f7;
+            padding: 40px;
+        }
+        .summary {
+            max-width: 800px;
+            margin: 40px auto 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #007bff;
+            font-size:25px;
+            text-align:center;
+            margin-bottom:30px;
+        }
+        h3 {
+            color:#d9534f;
+            font-size:20px;
+        }
+        .info-block {
+            margin-bottom: 20px;
+        }
+        .info-block p {
+            margin: 6px 0;
+        }
+        .highlight {
+            font-weight: bold;
+        }
+        .btn-payment {
+            display: block;
+            width: 90%;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 30px;
+        }
+        .btn-payment:hover {
+            background-color: #164e86;
+        }
+    </style>
+
+<div class="summary">
+    <h2>Booking Confirmation</h2>
+
+    <div class="info-block">
+        <h3>Guest Info</h3>
+        <p><span class="highlight">Name:</span> {{ booking.guest.full_name }}</p>
+        <p><span class="highlight">Email:</span> {{ booking.guest.email }}</p>
+        <p><span class="highlight">Phone:</span> {{ booking.guest.phone_number }}</p>
+        <p><span class="highlight">Arrival Time:</span> {{ booking.guest.arrival_time }}</p>
+    </div>
+
+    <div class="info-block">
+        <h3>Hotel Info</h3>
+        <p><span class="highlight">Hotel:</span> {{ booking.hotel.name }}</p>
+        <p><span class="highlight">Address:</span> {{ booking.hotel.address }}</p>
+        <p><span class="highlight">City:</span> {{ booking.hotel.city }}</p>
+    </div>
+
+
+    <div class="info-block">
+        <h3>Room Info</h3>
+        <p><span class="highlight">Room Type:</span> {{ booking.room.room_type }}</p>
+        <p><span class="highlight">Price Per Night:</span> ₹{{ booking.room.price }}</p>
+    </div>
+
+    <div class="info-block">
+        <h3>Booking Info</h3>
+        <p><span class="highlight">Check-in:</span> {{ booking.check_in }}</p>
+        <p><span class="highlight">Check-out:</span> {{ booking.check_out }}</p>
+        <p><span class="highlight">Guests:</span> {{ booking.adults }}</p>
+        <p><span class="highlight">Total Price:</span> ₹{{ booking.total_price }}</p>    
+    </div>
+    <a href="{% url 'customer:payment_success' %}" class="btn-payment">Make Payment</a>
+</div>
+
+{% endblock %}

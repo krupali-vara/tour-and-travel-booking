@@ -1,0 +1,263 @@
+{% if trip_type == 'one_way' %}
+    <h2>Departing Flights</h2>
+    {% for flight in flights_depart %}
+     <label class="flight-select-wrapper">
+        <input type="radio" name="depart_flight" value="{{ flight.id }}" id="flight-{{ flight.id }}" required />
+        <div class="flight-card">
+            <div class="flight-header">
+                <div class="airline-info">
+                    <div>
+                        <div class="airline-name">{{ flight.flight.airline }}</div>
+                        <div class="flight-number">{{ flight.flight.flight_number }}</div>
+                        <div class="flight-meta">{{ flight.flight.aircraft_type|default:"Aircraft info N/A" }}</div>
+                    </div>
+                </div>
+                <div class="price-container" id="price-{{ flight.id }}">
+                    {% if flight.fare_options_list %}
+                        {{ flight.fare_options_list.0.adjusted_price }} {{ flight.fare_options_list.0.currency }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="flight-times-row">
+                <div class="flight-time-block">{{ flight.departure_time|date:"H:i" }}</div>
+                <div class="flight-duration">{{ flight.duration }}</div>
+                <div class="flight-time-block">{{ flight.arrival_time|date:"H:i" }}</div>
+                <button class="fare-btn" onclick="toggleFare({{ flight.id }})">Show Fare Options</button>
+            </div>
+
+            <div id="fare-{{ flight.id }}" style="display: none; margin-top: 25px;">
+                <div class="fare-options-container">
+                    {% for fare in flight.fare_options_list %}
+                    <label class="fare-card" for="fare-radio-{{ flight.id }}-{{ forloop.counter }}">
+                        <input type="radio" id="fare-radio-{{ flight.id }}-{{ forloop.counter }}" name="fare-{{ flight.id }}" value="{{fare.id}}" onchange="updatePrice({{ flight.id }}, '{{ fare.adjusted_price }}', '{{ fare.currency }}')"/>
+                        <div><strong>Provider:</strong> {{ fare.provider }}</div>
+                        <div><strong>Label:</strong> {{ fare.label }}</div>
+                        <div><strong>Price:</strong> {{ fare.adjusted_price }} {{ fare.currency }}</div>
+                        <div><strong>Cabin Baggage:</strong> {{ fare.cabin_baggage_kg }}kg</div>
+                        <div><strong>Check-in Baggage:</strong> {{ fare.checkin_baggage_kg }}kg</div>
+                        <div><strong>Cancellation:</strong> {{ fare.cancellation_fee|default:"-" }}</div>
+                        <div><strong>Date Change Fee:</strong> {{ fare.date_change_fee|default:"-" }}</div>
+                        <div><strong>Free Change:</strong> {{ fare.free_date_change|yesno:"Yes,No" }}</div>
+                        <div><strong>Chargeable Seats:</strong> {{ fare.chargeable_seats|yesno:"Yes,No" }}</div>
+                        <div><strong>Chargeable Meals:</strong> {{ fare.chargeable_meals|yesno:"Yes,No" }}</div>
+                        <div><strong>Meal Info Available:</strong> {{ fare.meals_info_available|yesno:"Yes,No" }}</div>
+                        <div><strong>Offer:</strong> {{ fare.offer_description|default:"-" }}</div>
+                        <div><strong>Benefit:</strong> {{ fare.benefit_value|default:"-" }}</div>
+
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+     </label>
+    {% empty %}
+        <p>No departing flights available.</p>
+    {% endfor %}
+
+{% elif trip_type == 'roundtrip' %}
+    <h2>Departing Flights</h2>
+    {% for flight in flights_depart %}
+        <label class="flight-select-wrapper">
+        <input
+          type="radio"
+          name="depart_flight"
+          value="{{ flight.id }}"
+          id="flight-{{ flight.id }}"
+          required
+        />
+            <div class="flight-card">
+            <div class="flight-header">
+                <div class="airline-info">
+                    <div>
+                        <div class="airline-name">{{ flight.flight.airline }}</div>
+                        <div class="flight-number">{{ flight.flight.flight_number }}</div>
+                        <div class="flight-meta">{{ flight.flight.aircraft_type|default:"Aircraft info N/A" }}</div>
+                    </div>
+                </div>
+                <div class="price-container" id="price-{{ flight.id }}">
+                    {% if flight.fare_options_list %}
+                        {{ flight.fare_options_list.0.adjusted_price }} {{ flight.fare_options_list.0.currency }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="flight-times-row">
+                <div class="flight-time-block">{{ flight.departure_time|date:"H:i" }}</div>
+                <div class="flight-duration">{{ flight.duration }}</div>
+                <div class="flight-time-block">{{ flight.arrival_time|date:"H:i" }}</div>
+                <button class="fare-btn" onclick="toggleFare({{ flight.id }})">Show Fare Options</button>
+            </div>
+
+            <div id="fare-{{ flight.id }}" style="display: none; margin-top: 25px;">
+                <div class="fare-options-container">
+                    {% for fare in flight.fare_options_list %}
+                    <label class="fare-card" for="fare-radio-{{ flight.id }}-{{ forloop.counter }}">
+                        <input
+                            type="radio"
+                            id="fare-radio-{{ flight.id }}-{{ forloop.counter }}"
+                            name="fare-{{ flight.id }}"
+                            value="{{ fare.id }}"
+                            onchange="updatePrice({{ flight.id }}, '{{ fare.adjusted_price }}', '{{ fare.currency }}')"
+                        />
+                        <div><strong>Provider:</strong> {{ fare.provider }}</div>
+                        <div><strong>Label:</strong> {{ fare.label }}</div>
+                        <div><strong>Price:</strong> {{ fare.adjusted_price }} {{ fare.currency }}</div>
+                        <div><strong>Cabin Baggage:</strong> {{ fare.cabin_baggage_kg }}kg</div>
+                        <div><strong>Check-in Baggage:</strong> {{ fare.checkin_baggage_kg }}kg</div>
+                        <div><strong>Cancellation:</strong> {{ fare.cancellation_fee|default:"-" }}</div>
+                        <div><strong>Date Change Fee:</strong> {{ fare.date_change_fee|default:"-" }}</div>
+                        <div><strong>Free Change:</strong> {{ fare.free_date_change|yesno:"Yes,No" }}</div>
+                        <div><strong>Chargeable Seats:</strong> {{ fare.chargeable_seats|yesno:"Yes,No" }}</div>
+                        <div><strong>Chargeable Meals:</strong> {{ fare.chargeable_meals|yesno:"Yes,No" }}</div>
+                        <div><strong>Meal Info Available:</strong> {{ fare.meals_info_available|yesno:"Yes,No" }}</div>
+                        <div><strong>Offer:</strong> {{ fare.offer_description|default:"-" }}</div>
+                        <div><strong>Benefit:</strong> {{ fare.benefit_value|default:"-" }}</div>
+
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        </label>
+    {% empty %}
+        <p>No departing flights available.</p>
+    {% endfor %}
+    <h2>Return Flights</h2>
+    {% for flight in flights_return %}
+    <label class="flight-select-wrapper">
+        <input type="radio" name="return_flight" value="{{ flight.id }}" id="flight-{{ flight.id }}" required />
+            <div class="flight-card">
+            <div class="flight-header">
+                <div class="airline-info">
+                    <div>
+                        <div class="airline-name">{{ flight.flight.airline }}</div>
+                        <div class="flight-number">{{ flight.flight.flight_number }}</div>
+                        <div class="flight-meta">{{ flight.flight.aircraft_type|default:"Aircraft info N/A" }}</div>
+                    </div>
+                </div>
+                <div class="price-container" id="price-{{ flight.id }}">
+                    {% if flight.fare_options_list %}
+                        {{ flight.fare_options_list.0.adjusted_price }} {{ flight.fare_options_list.0.currency }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="flight-times-row">
+                <div class="flight-time-block">{{ flight.departure_time|date:"H:i" }}</div>
+                <div class="flight-duration">{{ flight.duration }}</div>
+                <div class="flight-time-block">{{ flight.arrival_time|date:"H:i" }}</div>
+                <button class="fare-btn" onclick="toggleFare({{ flight.id }})">Show Fare Options</button>
+            </div>
+
+            <div id="fare-{{ flight.id }}" style="display: none; margin-top: 25px;">
+                <div class="fare-options-container">
+                    {% for fare in flight.fare_options_list %}
+                    <label class="fare-card" for="fare-radio-{{ flight.id }}-{{ forloop.counter }}">
+                        <input
+                            type="radio"
+                            id="fare-radio-{{ flight.id }}-{{ forloop.counter }}"
+                            name="fare-{{ flight.id }}"
+                            value="{{ fare.id }}"
+                            onchange="updatePrice({{ flight.id }}, '{{ fare.adjusted_price }}', '{{ fare.currency }}')"
+                        />
+                        <div><strong>Provider:</strong> {{ fare.provider }}</div>
+                        <div><strong>Label:</strong> {{ fare.label }}</div>
+                        <div><strong>Price:</strong> {{ fare.adjusted_price }} {{ fare.currency }}</div>
+                        <div><strong>Cabin Baggage:</strong> {{ fare.cabin_baggage_kg }}kg</div>
+                        <div><strong>Check-in Baggage:</strong> {{ fare.checkin_baggage_kg }}kg</div>
+                        <div><strong>Cancellation:</strong> {{ fare.cancellation_fee|default:"-" }}</div>
+                        <div><strong>Date Change Fee:</strong> {{ fare.date_change_fee|default:"-" }}</div>
+                        <div><strong>Free Change:</strong> {{ fare.free_date_change|yesno:"Yes,No" }}</div>
+                        <div><strong>Chargeable Seats:</strong> {{ fare.chargeable_seats|yesno:"Yes,No" }}</div>
+                        <div><strong>Chargeable Meals:</strong> {{ fare.chargeable_meals|yesno:"Yes,No" }}</div>
+                        <div><strong>Meal Info Available:</strong> {{ fare.meals_info_available|yesno:"Yes,No" }}</div>
+                        <div><strong>Offer:</strong> {{ fare.offer_description|default:"-" }}</div>
+                        <div><strong>Benefit:</strong> {{ fare.benefit_value|default:"-" }}</div>
+
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        </label>
+    {% empty %}
+        <p>No return flights available.</p>
+    {% endfor %}
+
+{% elif trip_type == 'multi_city' %}
+    {% for segment in flights_segments %}
+        <h2>Flight: {{ segment.from_airport.city }} → {{ segment.to_airport.city }} on {{ segment.depart }}</h2>
+        {% for flight in segment.flights %}
+            <label class="flight-select-wrapper">
+              <input type="radio" name="segment_{{ forloop.parentloop.counter }}" value="{{ flight.id }}" id="flight-{{ flight.id }}" required />
+              <div class="flight-card">
+                <div class="flight-header">
+                    <div class="airline-info">
+                        <div>
+                            <div class="airline-name">{{ flight.flight.airline }}</div>
+                            <div class="flight-number">{{ flight.flight.flight_number }}</div>
+                            <div class="flight-meta">{{ flight.flight.aircraft_type|default:"Aircraft info N/A" }}</div>
+                        </div>
+                    </div>
+                    <div class="price-container" id="price-{{ flight.id }}">
+                        {% if flight.fare_options_list %}
+                            {{ flight.fare_options_list.0.adjusted_price }} {{ flight.fare_options_list.0.currency }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="flight-times-row">
+                    <div class="flight-time-block">{{ flight.departure_time|date:"H:i" }}</div>
+                    <div class="flight-duration">{{ flight.duration }}</div>
+                    <div class="flight-time-block">{{ flight.arrival_time|date:"H:i" }}</div>
+                    <button class="fare-btn" onclick="toggleFare({{ flight.id }})">Show Fare Options</button>
+                </div>
+
+                <div id="fare-{{ flight.id }}" style="display: none; margin-top: 25px;">
+                    <div class="fare-options-container">
+                        {% for fare in flight.fare_options_list %}
+                        <label class="fare-card" for="fare-radio-{{ flight.id }}-{{ forloop.counter }}">
+                            <input
+                                type="radio"
+                                id="fare-radio-{{ flight.id }}-{{ forloop.counter }}"
+                                name="fare-{{ flight.id }}"
+                                value="{{ fare.id }}"
+                                onchange="updatePrice({{ flight.id }}, '{{ fare.adjusted_price }}', '{{ fare.currency }}')"
+                            />
+                            <div><strong>Provider:</strong> {{ fare.provider }}</div>
+                            <div><strong>Label:</strong> {{ fare.label }}</div>
+                            <div><strong>Price:</strong> {{ fare.adjusted_price }} {{ fare.currency }}</div>
+                            <div><strong>Cabin Baggage:</strong> {{ fare.cabin_baggage_kg }}kg</div>
+                            <div><strong>Check-in Baggage:</strong> {{ fare.checkin_baggage_kg }}kg</div>
+                            <div><strong>Cancellation:</strong> {{ fare.cancellation_fee|default:"-" }}</div>
+                            <div><strong>Date Change Fee:</strong> {{ fare.date_change_fee|default:"-" }}</div>
+                            <div><strong>Free Change:</strong> {{ fare.free_date_change|yesno:"Yes,No" }}</div>
+                            <div><strong>Chargeable Seats:</strong> {{ fare.chargeable_seats|yesno:"Yes,No" }}</div>
+                            <div><strong>Chargeable Meals:</strong> {{ fare.chargeable_meals|yesno:"Yes,No" }}</div>
+                            <div><strong>Meal Info Available:</strong> {{ fare.meals_info_available|yesno:"Yes,No" }}</div>
+                            <div><strong>Offer:</strong> {{ fare.offer_description|default:"-" }}</div>
+                            <div><strong>Benefit:</strong> {{ fare.benefit_value|default:"-" }}</div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            </label>
+        {% empty %}
+            <p>No flights found for this leg.</p>
+        {% endfor %}
+    {% empty %}
+        <p>No flight segments available.</p>
+    {% endfor %}
+{% else %}
+    <p>Unknown trip type: {{ trip_type }}</p>
+{% endif %}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+
+  <title>{% block title %}{% endblock title %}</title>
+ <style>
+        * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background:#f2f2f2;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 20px 30px;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 180px;
+    }
+
+    .logo img {
+      height: 42px;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: #f26522;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    nav {
+      flex: 1;
+      margin: 0 30px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 50px;
+      list-style: none;
+      align-items: center;
+      margin-left:60px;
+    }
+
+    .nav-item {
+      text-align: center;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .nav-item img {
+      display: block;
+      height: 40px;
+      margin: 0 auto 4px;
+    }
+
+    .extras {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .web-checkin {
+      color: #333;
+      font-weight: 600;
+    }
+
+    .register-btn,
+    .login-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none;
+      color: white;
+      margin-right: 10px;
+    }
+
+    .register-btn {
+      background-color: #00b7e3; /* green */
+    }
+
+    .login-btn {
+      background-color: #00b7e3; /* blue */
+      margin-right: 10px;
+
+    }
+    .auth-buttons {
+      margin-right: 170px; /* shift both buttons to the left */
+    }
+
+
+    .more-icon {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      gap: 5px;
+    }
+
+    .more-icon span {
+      font-size: 22px;
+    }
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 115%;
+  right: 0;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  min-width: 180px;
+  padding: 8px 0;
+  z-index: 1000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none; /* prevent interaction when hidden */
+}
+
+/* Show dropdown */
+.dropdown-menu.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Dropdown items */
+.dropdown-link {
+  all: unset;
+  display: block;
+  padding: 12px 24px;
+  color: #333;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.2s, color 0.2s;
+  border-left: 4px solid transparent;
+  user-select: none;
+}
+
+.dropdown-link:hover {
+  background-color: #f0f4ff;
+  color: #1a56db;
+  border-left-color: #1a56db;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Divider */
+.dropdown-divider {
+  height: 1px;
+  margin: 6px 0;
+  background-color: #e1e5f0;
+  border-radius: 1px;
+}
+
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+<header>
+  <div class="container">
+
+    <!-- Logo -->
+    <div class="logo">
+      
+      <div>
+        <div class="logo-text">Tours</div>
+        <div class="tagline">THE TRAVEL MASTER</div>
+      </div>
+    </div>
+    <!-- Navigation -->
+    <nav>
+      <ul class="nav-menu">
+        <li class="nav-item ">
+          <a href="/">
+            <img src="{% static 'images/icon/hotel.svg' %}" alt="Hotels">
+            <div>Hotels</div>
+          </a>
+        </li>
+        <li class="nav-item ">
+          <a href="{% url 'flight:home' %}">
+            <img src="{% static 'images/icon/airplane.svg' %}" alt="Flights">
+            <div>Flights</div>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Right Side -->
+    <div class="auth-buttons">
+  {% if user.is_authenticated %}
+    <div class="dropdown">
+      <button class="login-btn" id="dropdownToggle">{{user.name}}</button>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a class="dropdown-link">Dashboard</a>
+        <div class="dropdown-divider"></div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="dropdown-link">Logout</button>
+        </form>
+      </div>
+    </div>
+  {% else %}
+    <a href="{% url 'register' %}" class="register-btn">Register</a>
+    <a href="{% url 'login' %}" class="login-btn">Sign in</a>
+  {% endif %}
+</div>
+
+
+  </div>
+</header>
+
+    {% block content %}
+    
+    {% endblock content %}
+
+<script>
+  const dropdown = document.getElementById('dropdown');
+  const menu = document.getElementById('dropdown-menu');
+
+  dropdown.addEventListener('mouseenter',() => {
+    menu.style.display = 'block';
+  });
+  dropdown.addEventListener('mouseleave',() => {
+    menu.style.display = 'none';
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('dropdownToggle');
+    const menu = document.getElementById('dropdownMenu');
+
+    // Toggle dropdown on button click
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation(); // stop click from bubbling up
+      menu.classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function () {
+      menu.classList.remove('show');
+    });
+
+    // Prevent closing when clicking inside dropdown
+    menu.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+  });
+</script>
+
+
+</body>
+</html>

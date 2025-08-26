@@ -1,0 +1,799 @@
+{% extends 'account/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .flight-container{
+        max-width: 1240px;
+        margin-left: 140px;
+        border-radius: 8px;
+        padding: 20px;
+        box-sizing: border-box;
+        margin-top:100px;
+  }
+    .picture{
+      background-image: url('{% static "f8ee118fe4c7a85f5d3d3814800ab5a8.jfif" %}'); /* Replace with your image URL */
+      background-size: cover;
+      background-repeat: no-repeat;
+      height:500px;
+    }
+</style>
+<style>
+  /* ===== OFFERS ===== */
+  .offers {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 40px;
+    box-shadow: 0 20px 50px rgba(99,102,241,0.08);
+  }
+  .offers-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .offers-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: .03em;
+  }
+  .offers-header nav a {
+    margin-left: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4f46e5;
+    padding: 6px 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color .25s ease;
+  }
+  .offers-header nav a:hover,
+  .offers-header nav a:focus {
+    background-color: #e0e7ff;
+    outline: none;
+  }
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .offer-card {
+    display: flex;
+    background: #fafafa;
+    border: 2px solid #e0e7ff;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow .3s ease,border-color .3s ease,transform .3s ease;
+    outline-offset: 4px;
+  }
+  .offer-card:hover,
+  .offer-card:focus {
+    border-color: #6366f1;
+    box-shadow: 0 12px 28px rgba(79,70,229,.3);
+    transform: translateY(-4px);
+    outline: none;
+  }
+  .offer-card img {
+    flex-shrink: 0;
+    width: 110px;
+    padding-top:25px;
+    height: 190px;
+    object-fit: cover;
+
+  }
+  .offer-details {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .offer-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1e293b;
+    letter-spacing: .01em;
+  }
+  .offer-desc {
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.3;
+    flex-grow: 1;
+  }
+  .offer-action {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4f46e5;
+    text-align: right;
+    margin-top: 10px;
+    letter-spacing: .05em;
+    user-select: none;
+  }
+.offer-btn {
+  padding: 5px 14px;
+  background-color: #4f46e5; /* Indigo-600 */
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(79, 70, 229, 0.3);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  margin-left:250px;
+}
+
+.offer-btn:hover {
+  background-color: #4338ca; /* Slightly darker indigo */
+  box-shadow: 0 6px 12px rgba(67, 56, 202, 0.5);
+}
+
+  /* ===== HERO BANNER ===== */
+.hero {
+  position: relative;
+  background-image: url('https://hgtvhome.sndimg.com/content/dam/images/hgtv/fullset/2017/8/23/1/CI_Capella_Shanghai_Jian_Ye_Li-Lobby.jpg.rend.hgtvcom.1280.720.85.suffix/1503534990218.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 120px 24px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top:40px;
+  margin-bottom:30px;
+}
+
+/* Overlay for better text contrast */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* semi-transparent black overlay */
+  z-index: 0;
+  border-radius: 16px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Your existing .btn-primary style or add a nice style */
+.btn-primary {
+  padding: 12px 28px;
+  background-color: #4f46e5;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.5);
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #4338ca;
+}
+    /* ===== Citiy ===== */
+  .destinations-list {
+
+  margin-top:40px;
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.destination-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.destination-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.destination-text h4 {
+  margin: 0 0 0.3rem 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1e293b;
+}
+
+.destination-text p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+  line-height: 1.3;
+}
+
+/* ===== WHY BOOK WITH US ===== */
+.why-book {
+  padding: 60px 24px;
+  background-color: white;
+  text-align: center;
+  margin-top:40px;
+  border-radius:16px;
+}
+
+.why-book h2 {
+  font-size: 2.2rem;
+  font-weight:700;
+  margin-bottom: 40px;
+  color: #1f2937;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.feature-card img {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.feature-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #111827;
+}
+
+.feature-card p {
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials {
+    text-align: center;
+    margin-top:40px;
+    padding : 40px 30px;
+    background: white;
+    border-radius:16px;
+  }
+  .testimonials h2 {
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+    font-weight: 800;
+    color:#1e293b;
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 24px;
+  }
+  .testi-card {
+    background: #f9fafb;
+    padding: 24px;
+    border-radius: 16px;
+    font-style: italic;
+    border: 2px solid #e0e7ff;
+  }
+  .author {
+    margin-top: 16px;
+    text-align: right;
+    font-weight: 700;
+    color: #374151;
+  }
+
+  /* ===== App ===== */
+  .download-app {
+  background: #1f2937;
+  color: #f9fafb;
+  text-align: center;
+  padding: 60px 24px;
+  margin-top:40px;
+  border-radius:16px;
+}
+
+.download-app h2 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.download-app p {
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+  color: #d1d5db;
+}
+
+.download-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.qrcode {
+  width: 150px;
+  height: 150px;
+  border-radius: 8px;
+  background: white;
+  padding: 8px;
+}
+
+.app-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-store, .play-store {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #111827;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.app-store:hover, .play-store:hover {
+  background: #374151;
+}
+
+.app-store img, .play-store img {
+  height: 30px;
+}
+
+.app-store span, .play-store span {
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+/* ===== FOOTER ===== */
+.site-footer {
+  background: #000;
+  color: #f3f4f6;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top:40px;
+}
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1024px;
+}
+.site-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+.social-icon {
+  width: 24px;
+  height: 24px;
+  color: #f3f4f6;
+  transition: color 0.3s ease;
+}
+.social-icon:hover {
+  color: #60a5fa;
+}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 760px) {
+    /* if you have .search-form and .search-btn elsewhere, keep their media rules up here */
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-image { display: none; }
+
+    .offers-header { flex-direction: column; align-items: flex-start; }
+    .offers-header nav a { margin-left: 0; margin-right: 12px; }
+  }
+
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .destinations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .destinations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+<div class="picture">
+  <form method="POST" x-data="flightForm()" @submit.prevent="console.log('Form submitted with tripType:', tripType); $el.submit()">
+  {% csrf_token %}
+  <div class="w-[1200px] bg-white mx-auto rounded-xl shadow-md p-6 mt-12 border border-black">
+    <!-- Trip Type -->
+    <div class="flex gap-6 mb-4 text-sm font-medium">
+      <label><input type="radio" value="one_way" x-model="tripType" name="trip_type">One Way</label>
+      <label><input type="radio" value="roundtrip" x-model="tripType" name="trip_type">Round Trip</label>
+      <label><input type="radio" value="multi_city" x-model="tripType" name="trip_type">Multi City</label>
+
+    </div>
+    <!-- One Way / Round Trip Fields -->
+    <div x-show="tripType !== 'multi_city'" class="grid grid-cols-5 gap-4 mb-4">
+      <div>
+        <p class="text-sm text-gray-500">From</p>
+        <input name="from_city_1" class="w-full border p-2 rounded" value="Delhi" />
+      </div>
+      <div>
+        <p class="text-sm text-gray-500">To</p>
+        <input name="to_city_1" class="w-full border p-2 rounded" value="Bengaluru" />
+      </div>
+      <div>
+        <p class="text-sm text-gray-500">Departure</p>
+        <input name="depart_1" type="date" class="w-full border p-2 rounded" min="{{ today }}" x-model="departDate" />
+      </div>
+      <div x-show="tripType === 'roundtrip'" x-transition>
+        <p class="text-sm text-gray-500">Return</p>
+        <input name="return_date" type="date" class="w-full border p-2 rounded" :value="autoReturnDate" :min="departDate">
+      </div>
+    </div>
+
+    <!-- Multi-City Fields -->
+
+    <template x-if="tripType === 'multi_city'">
+  <div class="space-y-4 mb-4">
+    <template x-for="(segment, index) in segments" :key="index">
+      <div class="grid grid-cols-5 gap-4 border p-4 rounded-md bg-gray-50 relative">
+        <div>
+          <p class="text-sm text-gray-500">From</p>
+          <input :name="'from_city_' + (index + 1)" class="w-full border p-2 rounded" x-model="segment.from" required />
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">To</p>
+          <input :name="'to_city_' + (index + 1)" class="w-full border p-2 rounded" x-model="segment.to" required />
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Departure</p>
+          <input type="date" class="w-full border p-2 rounded" :name="'depart_' + (index + 1)" x-model="segment.depart" :min="minDate(index)" required />
+        </div>
+        <div class="col-span-2 flex items-end justify-end" x-show="segments.length > 1">
+          <button type="button" @click="removeSegment(index)" class="text-red-500 text-sm underline">Remove</button>
+        </div>
+      </div>
+    </template>
+
+    <div class="text-right">
+      <button type="button" @click="addSegment" class="text-blue-600 text-sm font-medium underline">+ ADD ANOTHER CITY</button>
+    </div>
+  </div>
+</template>
+
+    <!-- Travellers & Class -->
+    <div class="relative col-span-2 mb-4" x-data="travellerDropdown()" x-init="updateSummary()">
+      <p class="text-sm text-gray-500">Travellers & Class</p>
+      <input type="hidden" name="travellers" :value="travellerSummary">
+      <input type="hidden" name="adults" :value="adults">
+      <input type="hidden" name="children" :value="children">
+      <input type="hidden" name="infants" :value="infants">
+      <input type="hidden" name="travel_class" :value="travelClass">
+      <input @click="open = !open" readonly class="w-full border p-2 rounded cursor-pointer" x-model="travellerSummary" />
+
+      <!-- Dropdown -->
+      <div x-show="open" @click.outside="open = false" class="absolute z-10 mt-2 bg-white border rounded shadow-md w-full p-4 space-y-4">
+        <div>
+          <p class="font-medium">ADULTS (12y+)</p>
+          <div class="flex gap-2 mt-1">
+            <template x-for="n in 9" :key="n">
+              <button type="button" @click="adults = n; updateSummary()" :class="adults === n ? 'bg-blue-600 text-white' : 'bg-gray-100'" class="px-3 py-1 rounded text-sm"><span x-text="n"></span></button>
+            </template>
+          </div>
+        </div>
+        <div>
+          <p class="font-medium">CHILDREN (2y - 12y)</p>
+          <div class="flex gap-2 mt-1">
+            <template x-for="n in 7" :key="n">
+              <button type="button" @click="children = n - 1; updateSummary()" :class="children === (n - 1) ? 'bg-blue-600 text-white' : 'bg-gray-100'" class="px-3 py-1 rounded text-sm"><span x-text="n - 1"></span></button>
+            </template>
+          </div>
+        </div>
+        <div>
+          <p class="font-medium">INFANTS (below 2y)</p>
+          <div class="flex gap-2 mt-1">
+            <template x-for="n in 7" :key="n">
+              <button type="button" @click="infants = n - 1; updateSummary()" :class="infants === (n - 1) ? 'bg-blue-600 text-white' : 'bg-gray-100'" class="px-3 py-1 rounded text-sm"><span x-text="n - 1"></span></button>
+            </template>
+          </div>
+        </div>
+        <div>
+          <p class="font-medium">CHOOSE TRAVEL CLASS</p>
+          <div class="flex gap-2 mt-1 flex-wrap">
+            <template x-for="c in classes" :key="c">
+              <button type="button" @click="travelClass = c; updateSummary()" :class="travelClass === c ? 'bg-blue-600 text-white' : 'bg-gray-100'" class="px-3 py-1 rounded text-sm"><span x-text="c"></span></button>
+            </template>
+          </div>
+        </div>
+        <div class="text-right">
+          <button type="button" @click="open = false" class="bg-blue-600 text-white px-4 py-1 rounded-full">APPLY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fare Type -->
+    <div class="grid grid-cols-6 gap-2 mb-4 text-sm">
+      <label><input type="radio" name="fare_type" value="regular" {% if fare_type == 'regular' %}checked{% endif %} onchange="document.getElementById('fare-type-form').submit()"> Regular</label>
+    <label><input type="radio" name="fare_type" value="student" {% if fare_type == 'student' %}checked{% endif %} onchange="document.getElementById('fare-type-form').submit()"> Student</label>
+    <label><input type="radio" name="fare_type" value="senior" {% if fare_type == 'senior' %}checked{% endif %} onchange="document.getElementById('fare-type-form').submit()"> Senior Citizen</label>
+    <label><input type="radio" name="fare_type" value="armed" {% if fare_type == 'armed' %}checked{% endif %} onchange="document.getElementById('fare-type-form').submit()"> Armed Forces</label>
+    <label><input type="radio" name="fare_type" value="doctor" {% if fare_type == 'doctor' %}checked{% endif %} onchange="document.getElementById('fare-type-form').submit()"> Doctor and Nurses</label>
+    </div>
+
+    <!-- Submit -->
+    <div class="text-center">
+      <button type="submit" class="bg-blue-600 text-white px-8 py-2 rounded-full font-bold">SEARCH</button>
+    </div>
+  </div>
+</form>
+</div>
+
+<div class="flight-container">
+  <div class="booking-wrapper" role="main" aria-label="Travel Booking">
+    <!-- Offers -->
+    <section class="offers" aria-label="Offers and deals">
+        <div class="offers-header">
+          <h2>Offers</h2>
+          <nav>
+            <a href="#" tabindex="0">Hotels</a>
+            <a href="#" tabindex="0">All Offers</a>
+            <a href="#" tabindex="0">Flights</a>
+            <a href="#" tabindex="0">Holidays</a>
+            <a href="#" tabindex="0">Trains</a>
+            <a href="#" tabindex="0">Cabs</a>
+            <a href="#" tabindex="0">Bank Offers</a>
+            <button class="offer-btn">View all</button>
+          </nav>
+        </div>
+
+        <div class="offers-grid">
+          <div class="offer-card" tabindex="0" role="button" aria-label="Offer: For Your Trips up to 40 percent off. Book now.">
+            <img src="https://promos.makemytrip.com/appfest/2x//common-116x116-11022025.jpg?im=Resize=(134,134)">
+            <div class="offer-details">
+              <div class="offer-title">For Your Trips: Up to 40% OFF*</div>
+              <div class="offer-desc">on Flights, Stays, Packages, Buses, Cabs, Trains & More.</div>
+              <div class="offer-action">BOOK NOW</div>
+            </div>
+          </div>
+
+          <div class="offer-card" tabindex="0" role="button" aria-label="Offer: Book Ginger Hotels & Enjoy flat 10% savings and free breakfast. Book now.">
+            <img src="https://promos.makemytrip.com/appfest/2x//ih-116x116-11022025@2x.jpg?im=Resize=(134,134)" >
+            <div class="offer-details">
+              <div class="offer-title">Book Ginger Hotels & Enjoy</div>
+              <div class="offer-desc">FLAT 10% Savings* on Stays + FREE* Breakfast</div>
+              <div class="offer-action">BOOK NOW</div>
+            </div>
+          </div>
+
+          <div class="offer-card" tabindex="0" role="button" aria-label="Offer: Enjoy Your Rupay Benefits. Up to 1000 rupees cashback on select stays. Book now.">
+           <img src="https://promos.makemytrip.com/appfest/2x//if-116x116-11022025.jpg?im=Resize=(134,134)">
+            <div class="offer-details">
+              <div class="offer-title">Enjoy Your Rupay Benefits</div>
+              <div class="offer-desc">Up to ₹1,000 Cashback on select stays</div>
+              <div class="offer-action">BOOK NOW</div>
+            </div>
+          </div>
+
+          <div class="offer-card" tabindex="0" role="button" aria-label="Offer: Flat 15 percent off on international hotels. Book now.">
+            <img src="https://promos.makemytrip.com/appfest/2x//dh-116x116-11022025.jpg?im=Resize=(134,134)" >
+            <div class="offer-details">
+              <div class="offer-title">FLAT 15% OFF*</div>
+              <div class="offer-desc">on International Hotels!</div>
+              <div class="offer-action">BOOK NOW</div>
+            </div>
+          </div>
+
+          <div class="offer-card" tabindex="0" role="button" aria-label="Offer: MakeMyTrip ICICI Bank Credit Card with unlimited rewards. Book now.">
+            <img src="https://promos.makemytrip.com/appfest/2x//df-116x116-11022025.jpg?im=Resize=(134,134)" >
+            <div class="offer-details">
+              <div class="offer-title">For You: MakeMyTrip ICICI Bank Credit Card!</div>
+              <div class="offer-desc">The ultimate travel card with unlimited rewards that never expire.</div>
+              <div class="offer-action">BOOK NOW</div>
+            </div>
+          </div>
+
+          <div class="offer-card" tabindex="0" role="button" aria-label="Offer: WT Cashback - Enjoy extra cashback on select hotels. Book now.">
+           <img src="https://promos.makemytrip.com/appfest/2x//bus-116x116-11022025.jpg?im=Resize=(134,134)" >
+            <div class="offer-details">
+              <div class="offer-title">WT Cashback</div>
+              <div class="offer-desc">Enjoy extra cashback on select hotels</div>
+              <div class="offer-action">BOOK NOW</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ======= HERO BANNER ======= -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Discover Your Perfect Flight</h1>
+        <p>From boutique city flights to beachfront resorts—find curated stays at unbeatable prices.</p>
+        <a href="{% url 'flight:show' %}" class="btn-primary">Explore Flight</a>
+      </div>
+    </section>
+    <!-- ======= WHY BOOK WITH US ======= -->
+    <section class="why-book">
+      <div class="features-grid">
+        <div class="feature-card">
+          <img src="https://static.vecteezy.com/system/resources/previews/027/683/752/non_2x/gold-round-best-price-for-badge-icon-stamp-label-logo-sign-guarantee-seal-emblem-sticker-elegant-and-modern-illustration-vector.jpg" alt="Best Price Guarantee" />
+          <h3>Best Price Guarantee</h3>
+          <p>We match or beat any competitor’s price—always.</p>
+        </div>
+        <div class="feature-card">
+          <img src="https://img.freepik.com/premium-vector/24-hour-service-iconheadphone-talk-support-phone-consult-customer-problems_68708-3342.jpg" alt="24/7 Support" />
+          <h3>24/7 Customer Support</h3>
+          <p>Our travel experts are here to help, day or night.</p>
+        </div>
+        <div class="feature-card">
+          <img src="https://img.freepik.com/free-photo/computer-security-with-login-password-padlock_107791-16191.jpg?semt=ais_hybrid&w=740" alt="Secure Booking" />
+          <h3>Secure &amp; Easy Booking</h3>
+          <p>All payments are encrypted; booking takes only two clicks.</p>
+        </div>
+        <div class="feature-card">
+          <img src="https://cdn.prod.website-files.com/62c2a83de7fe5c17eb65b6f7/62d44c937556581e9be6f430_62bfdbbe44b60602006ba991_COVID-19-hotel-guest-reviews-blog-banner.png" alt="Verified Reviews" />
+          <h3>Verified Guest Reviews</h3>
+          <p>Read real feedback from travellers like you.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ======= TESTIMONIALS ======= -->
+    <section class="testimonials">
+      <h2>What Our Guests Say</h2>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p>“Absolutely wonderful experience! The staff went above and beyond.”</p>
+          <div class="author">— Sarah K., London</div>
+        </div>
+        <div class="testi-card">
+          <p>“Best beachfront resort I’ve stayed at. Highly recommend!”</p>
+          <div class="author">— Raj P., Mumbai</div>
+        </div>
+        <div class="testi-card">
+          <p>“Great value for money and amazing amenities. Will book again.”</p>
+          <div class="author">— Emily R., New York</div>
+        </div>
+      </div>
+    </section>
+    <!-- ======= App ======= -->
+  </div>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="social-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37a4 4 0 11-7.999-.002 4 4 0 017.999.002z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23 3a10.9 10.9 0 01-3.14.86 4.48 4.48 0 001.96-2.48 9.05 9.05 0 01-2.88 1.1A4.52 4.52 0 0016.07 2a4.48 4.48 0 00-4.47 4.47c0 .35.04.7.1 1.03A12.8 12.8 0 013 4.15a4.48 4.48 0 001.39 6 4.43 4.43 0 01-2.03-.56v.06a4.48 4.48 0 003.6 4.4 4.52 4.52 0 01-2.02.08 4.49 4.49 0 004.19 3.13A9 9 0 013 18.6a12.72 12.72 0 006.92 2.03c8.3 0 12.85-6.88 12.85-12.85 0-.2 0-.4-.02-.6A9.18 9.18 0 0023 3z" />
+          </svg>
+        </a>
+      </div>
+      <div class="site-name">Tours</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function addDays(dateStr, days) {
+    const d = new Date(dateStr);
+    d.setDate(d.getDate() + days);
+    return d.toISOString().split('T')[0];
+  }
+
+  function flightForm() {
+    return {
+      tripType: 'one_way',
+      departDate: '{{ today }}',
+      segments: [
+        { from: 'Delhi', to: 'Bengaluru', depart: '{{ today }}' },
+        { from: '', to: '', depart: addDays('{{ today }}', 1) }
+      ],
+      addSegment() {
+        const last = this.segments[this.segments.length - 1];
+        const newDate = addDays(last.depart, 1);
+        this.segments.push({ from: '', to: '', depart: newDate });
+      },
+      removeSegment(index) {
+        this.segments.splice(index, 1);
+      },
+      minDate(index) {
+        if (index === 0) return '{{ today }}';
+        const prev = new Date(this.segments[index - 1].depart);
+        prev.setDate(prev.getDate() + 1);
+        return prev.toISOString().split('T')[0];
+      },
+      get autoReturnDate() {
+        const d = new Date(this.departDate);
+        d.setDate(d.getDate() + 1);
+        return d.toISOString().split('T')[0];
+      }
+    }
+  }
+
+  function travellerDropdown() {
+    return {
+      open: false,
+      adults: 1,
+      children: 0,
+      infants: 0,
+      travelClass: 'Economy/Premium Economy',
+      travellerSummary: '',
+      classes: ['Economy/Premium Economy', 'Premium Economy', 'Business', 'First Class'],
+      updateSummary() {
+        const total = this.adults + this.children + this.infants;
+        const label = total === 1 ? 'Traveller' : 'Travellers';
+        this.travellerSummary = `${total} ${label}, ${this.travelClass}`;
+      }
+    };
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+<form method="POST" action="{% url 'flight:submit_travellers' %}">
+        {% csrf_token %}
+        <input type="hidden" name="adults" id="adultsInput" value="0">
+        <input type="hidden" name="children" id="childrenInput" value="0">
+        <input type="hidden" name="infants" id="infantsInput" value="0">
+        <input type="hidden" name="totalPrice" id="totalPriceInput" value="{{ totalprice|floatformat:2 }}">
+
+        <div style=" border: 1px solid #ddd; padding: 25px; background: #f9fbfd;">
+          <h3 style="font-size: 20px; font-weight: 700; color: #1a73e8;">Traveller Details</h3><br>
+          <div id="adultsSection">
+            <h4>👤 ADULT (12+ yrs) - <span id="adultCountLabel">{{ adults }}</span></h4><br>
+            <div id="adultFields"></div>
+            {% if adults > 1 %}
+              <button type="button" class="add-btn" onclick="addPassenger('adult')">Add Adult</button>
+            {% endif %}
+          </div>
+          {% if children|add:"0" > 0 %}
+          <div id="childrenSection" style="margin-top: 25px;">
+            <h4>🧒 CHILD (2-12 yrs) - <span id="childCountLabel">{{ children }}</span></h4><br>
+            <div id="childFields"></div>
+            {% if children|add:"0" > 1 %}
+              <button type="button" class="add-btn" onclick="addPassenger('child')">Add Child</button>
+            {% endif %}
+          </div>
+          {% endif %}
+          {% if infants|add:"0" > 0 %}
+          <div id="infantsSection" style="margin-top: 25px;">
+            <h4>👶 INFANT (15d - 2 yrs) - <span id="infantCountLabel">{{ infants }}</span></h4>
+            <div id="infantFields"></div>
+            {% if infants|add:"0" > 1 %}
+              <button type="button" class="add-btn" onclick="addPassenger('infant')">Add Infant</button>
+            {% endif %}
+          </div>
+          {% endif %}
+          <div style="margin-top: 30px;">
+            <p style="font-size:20px; color:#1a73e8;font-weight:700;padding-bottom:10px;">Booking Details will be sent to</p>
+            <label>Country Code:</label>
+            <select name="country_code">
+              <option value="91">India (+91)</option>
+            </select><br><br>
+            <label>Mobile No:</label>
+            <input type="text" name="mobile" value="{{ mobile }}" style="border: 1px solid #728bad;" required>
+            <label>Email:</label>
+            <input type="email" name="email" style="border: 1px solid #728bad;" required>
+          </div>
+          <div style="margin-top: 20px;">
+            <label>
+              <input type="checkbox" id="gstCheckbox" name="gst_applicable" onchange="toggleGSTInput(this)">
+              I have a GST Number
+            </label><br>
+            <input
+              type="text"
+              name="gst_number"
+              id="gstNumberInput"
+              placeholder="Enter GST Number"
+              style="border: 1px solid #728bad; margin-top: 10px; display: none;"
+            >
+          </div>
+          <button type="submit" onclick="openConfirmationModal(event)" class="book-btn" style="margin-top: 20px;
+            padding:10px;background:#1a73e8; border-radius:10px;color:white;text-align:center;">Submit Travellers</button>
+        </div>
+        {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <!-- Confirmation Modal -->
+      <!-- Confirmation Modal -->
+      <div id="confirmationModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:1000;">
+  <div style="background:white; padding:20px; width:500px; margin:100px auto; border-radius:10px; text-align:left;">
+    <h3 style="text-align:center;">Confirm Traveller Details</h3>
+    <div id="confirmationContent" style="margin-top:15px;"></div>
+    <div style="text-align:center; margin-top:20px;">
+      <button onclick="submitForm()" style="margin: 10px; padding:10px 20px; background:green; color:white; border:none; border-radius:5px;">Confirm</button>
+      <button onclick="closeModal()" style="margin: 10px; padding:10px 20px; background:red; color:white; border:none; border-radius:5px;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+      </form>

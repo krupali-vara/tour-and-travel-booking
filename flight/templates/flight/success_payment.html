@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+{% load custom_filters %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boarding Pass</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .ticket {
+      width: 800px;
+      display: flex;
+      border: 2px solid #0077c2;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .ticket-section {
+      flex: 1;
+      padding: 20px 30px;
+      position: relative;
+    }
+
+    .ticket-section:not(:last-child) {
+      border-right: 2px dashed #0077c2;
+    }
+
+    .ticket h1 {
+      color: #0077c2;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .label {
+      font-size: 15px;
+      color: #666;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .value {
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .barcode {
+      height: 50px;
+      background: repeating-linear-gradient(
+        to right,
+        #000 0px,
+        #000 2px,
+        #fff 2px,
+        #fff 5px
+      );
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+
+    .airplane-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 32px;
+      color: #0077c2;
+    }
+
+    .gate-time {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+
+    .gate-time .label {
+      color: #888;
+      font-size: 11px;
+    }
+
+    .gate-time .value {
+      font-size: 16px;
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      .ticket {
+        flex-direction: column;
+      }
+
+      .ticket-section:not(:last-child) {
+        border-right: none;
+        border-bottom: 2px dashed #0077c2;
+      }
+    }
+  </style>
+</head>
+<body>
+{% for p in passengers %}
+  <div class="ticket">
+    <div class="ticket-section">
+      <div class="label">Passenger</div>
+      <div class="value">Name : {{ p.first_name }} {{ p.last_name }}</div>
+
+      <div class="label">Type</div>
+      <div class="value">{{ p.type }} ({{ p.gender }})</div>
+
+      {% if p.phone %}
+        <div class="label">Phone</div>
+        <div class="value">📞 {{ p.phone }}</div>
+      {% endif %}
+      {% if p.email %}
+        <div class="label">Email</div>
+        <div class="value">📧 {{ p.email }}</div>
+      {% endif %}
+      {% if p.dob %}
+        <div class="label">DOB</div>
+        <div class="value">🎂 {{ p.dob }}</div>
+      {% endif %}
+
+      <div class="label">Class</div>
+      <div class="value">{{ travel_class }}</div>
+
+      <div class="barcode"></div>
+    </div>
+
+    <div class="ticket-section">
+      <div class="airplane-icon">🛫</div>
+      {% for flight in flights %}
+        <div class="label">Route</div>
+        <div class="value">{{ flight.flight.departure_airport.city }} → {{ flight.flight.arrival_airport.city }}</div>
+
+        <div class="label">Flight</div>
+        <div class="value">{{ flight.flight.airline.name }} {{ flight.flight.flight_number }}</div>
+
+        <div class="label">Departure</div>
+        <div class="value">{{ flight.departure_time }}</div>
+
+        <div class="label">Arrival</div>
+        <div class="value">{{ flight.arrival_time }}</div>
+
+        <div class="label">Seat</div>
+        <div class="value">
+          {{ selected_seats_by_flight|dict_get:flight.id|list_index:forloop.parentloop.counter0 }}
+        </div>
+      {% endfor %}
+
+
+    </div>
+  </div>
+{% endfor %}
+
+<a href="{% url 'flight:home' %}">Back to Home</a>
+</body>
+
+</html>

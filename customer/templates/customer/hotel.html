@@ -1,0 +1,479 @@
+{% extends 'account/base.html' %}
+{% load static %}
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+
+<style>
+    .picture{
+        background-image: url('{% static "f8ee118fe4c7a85f5d3d3814800ab5a8.jfif" %}'); /* Replace with your image URL */
+        background-size: cover;
+        background-repeat: no-repeat;
+        height:300px;
+      }
+    .booking-form-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+    }
+
+    .booking-form-container {
+        background-color: #ffffff;
+        padding: 50px;
+        border-radius: 12px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+        max-width: 1200px;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 16px;
+    }
+
+    .booking-form-container label {
+        display: block;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #1e293b;
+    }
+
+    .form-group {
+        flex: 1;
+        min-width: 180px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .booking-form-container input,
+    .booking-form-container select {
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #f9fafb;
+    }
+
+    .booking-form-container input:focus,
+    .booking-form-container select:focus {
+        outline: none;
+        border-color: #2563eb;
+        background-color: #ffffff;
+    }
+
+    .booking-form-container button {
+        padding: 11px 20px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        margin-top: 20px;
+    }
+
+    .booking-form-container button:hover {
+        background-color: #1e40af;
+    }
+        .form-select {
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background-color: #f9fafb;
+        font-size: 14px;
+    }
+
+</style>
+<style>
+    .booking-wrapper {
+        max-width: 1200px;
+        border-radius: 8px;
+        padding-top: 20px;
+        box-sizing: border-box;
+        margin-left: 11%;
+        margin-bottom:20%;
+    }
+    .booking-wrapper h2{
+        text-align:center;
+        font-weight:700;
+        font-size:25px;
+        padding-bottom:30px;
+    }
+.main-container {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+    /* --- Filter Sidebar --- */
+.filter-panel {
+    flex: 2;
+    padding-right: 20px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 16px;
+    padding-left:20px;
+    padding-top:20px;
+    border-radius: 8px;
+    height: fit-content;
+    font-size: 14px;
+}
+.filter-panel h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.filter-panel label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 700;
+    color: #333;
+}
+
+.checkbox-group {
+    margin-top: 4px;
+}
+
+.checkbox-group label {
+    font-weight: normal;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.hotel-list {
+    flex: 8;
+    padding-left: 20px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.hotel-card {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 16px;
+    gap: 16px;
+    background-color: white;
+    align-items: flex-start;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.image-section {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-hotel-img {
+    width: 100%;
+    height: 100px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.no-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ccc;
+    height: 130px;
+    width: 100%;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.hotel-thumbnails {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.thumbnail-image {
+    width: 50px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.view-all {
+    font-size: 12px;
+    color: #007bff;
+    margin-left: 4px;
+    align-self: center;
+}
+
+.details-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hotel-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.location, .room-type, .full-address {
+    font-size: 13px;
+    color: #555;
+}
+
+.room-type span {
+    color: #888;
+}
+
+.tags {
+    margin-top: 4px;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 12px;
+    background: #e8e8e8;
+    color: #333;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+.benefits {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+.benefit-green {
+    color: #28a745;
+}
+
+.benefit-purple {
+    color: #6f42c1;
+}
+
+.price-section {
+    min-width: 180px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: flex-start;
+}
+
+.rating-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.rating-score {
+    font-size: 14px;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+.rating-value {
+    font-size: 22px;
+    font-weight: bold;
+    color: #003580;
+}
+
+.rating-count {
+    font-size: 12px;
+    color: #888;
+}
+
+.price-label {
+    background: #f0e8ff;
+    color: #8e44ad;
+    font-size: 12px;
+    padding: 2px 3px;
+    border-radius: 4px;
+    display: inline-block;
+    width: 112px;
+    margin-left: 72px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 13px;
+}
+
+.discounted-price {
+    font-size: 20px;
+    color: #e53935;
+    font-weight: bold;
+}
+ .book-button{
+    padding: 10px 63px;
+    padding-left: 15px;
+    background: #007bff;
+    border-radius: 4px;
+    color: white;
+    width: 20px;
+    margin-left: 106px;
+    }
+
+</style>
+<div class="picture">
+<div class="booking-form-wrapper">
+  <form method="post" class="booking-form-container">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="{{ form.location.id_for_label }}">Location*</label>
+      {{ form.location }}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.check_in.id_for_label }}">Check-in Date*</label>
+      {{ form.check_in }}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.check_out.id_for_label }}">Check-out Date*</label>
+      {{ form.check_out }}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.guests.id_for_label }}">Guests*</label>
+      {{ form.guests }}
+    </div>
+
+    <button type="submit">Search</button>
+  </form>
+</div>
+</div>
+<div class="booking-wrapper">
+    <h2>Available Hotels</h2>
+    <div class="main-container">
+        <!-- Filters -->
+        <form method="get" class="filter-panel">
+            <h3>Filter</h3>
+            <label>Area</label>
+            <div class="checkbox-group">
+                {% for a in areas %}
+                    <label>
+                        <input type="checkbox" name="area" value="{{ a }}" {% if a in area_selected %}checked{% endif %}>
+                        {{ a }}
+                    </label>
+                {% endfor %}
+            </div>
+
+            <!-- price -->
+            <label>Price Range</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="price" value="lt1000" {% if 'lt1000' in price_ranges %}checked{% endif %}> Under ₹1000</label>
+                <label><input type="checkbox" name="price" value="1000to2000" {% if '1000to2000' in price_ranges %}checked{% endif %}> ₹1000–₹2000</label>
+                <label><input type="checkbox" name="price" value="gt2000" {% if 'gt2000' in price_ranges %}checked{% endif %}> Over ₹2000</label>
+            </div>
+
+            <!-- Rating -->
+            <label>Rating</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="rating" value="4plus" {% if '4plus' in rating_ranges %}checked{% endif %}> 4+ stars</label>
+                <label><input type="checkbox" name="rating" value="3to4" {% if '3to4' in rating_ranges %}checked{% endif %}> 3–4 stars</label>
+                <label><input type="checkbox" name="rating" value="below3" {% if 'below3' in rating_ranges %}checked{% endif %}> Below 3 stars</label>
+            </div>
+
+            <button type="submit" style="background-color:#007bff; color:white; padding:8px 16px; border:none; border-radius:4px; cursor:pointer;">Apply</button>
+        </form>
+        <!-- Hotel Listings -->
+        <div class="hotel-list">
+            {% for hotel in hotels %}
+                <div class="hotel-card">
+                    <div class="image-section">
+                        {% if hotel.hotelphotos.all %}
+                            <img src="{{ hotel.hotelphotos.first.image.url }}" alt="Hotel Main Photo" class="main-hotel-img" />
+                            <div class="hotel-thumbnails">
+                                {% for photo in hotel.hotelphotos.all|slice:"1:4" %}
+                                    <img src="{{ photo.image.url }}" class="thumbnail-image" />
+                                {% endfor %}
+                                <div class="view-all"><a href="{% url 'hotel_choosing' hotel.id %}">View All</a></div>
+                            </div>
+                        {% else %}
+                            <div class="main-hotel-img no-photo">No Photo</div>
+                        {% endif %}
+                    </div>
+                    <div class="details-section">
+                        <h3 class="hotel-title">{{ hotel.name }}</h3>
+                        <p class="location">{{ hotel.area }} | {{ hotel.distance_to_airport }} km drive to Indira Gandhi International Airport</p>
+                        <p class="room-type">Room In A Homestay <span> | Sleeps 2 Guests</span></p>
+                        <div class="tags">
+                            <span class="tag">Couple Friendly</span>
+                        </div>
+                        <ul class="benefits">
+                            <li class="benefit-green">✔ Book with ₹0 Payment</li>
+                            <li class="benefit-green">🔼 10% Off on Meal Upgrade</li>
+                            <li class="benefit-purple">📍 {{ hotel.address }}</li>
+                        </ul>
+                    </div>
+                    <div class="price-section">
+                        <div class="rating-box">
+                            <span class="rating-score">Excellent</span>
+                            <span class="rating-value">{{ hotel.avg_rating|floatformat:1 }}</span>
+                            <span class="rating-count">({{ hotel.review_count }} Ratings)</span>
+                        </div>
+                        <div class="price-label">Limited Time Offer</div>
+                        <div class="original-price">₹{{ hotel.original_price|default:"3299" }}</div>
+                        <div class="discounted-price">₹{{ hotel.min_price|floatformat:0 }}</div>
+                        <small>+ 10% taxes & fees<br>Per Night</small>
+                        <a class="book-button" href="{% url 'hotel_choosing' hotel.id %}">Explore</a>
+                    </div>
+                </div>
+
+            {% empty %}
+                <p style="color: white;">No hotels available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const checkInInput = document.getElementById("id_check_in");
+        const checkOutInput = document.getElementById("id_check_out");
+
+        function formatDate(date) {
+            return date.toISOString().split('T')[0];
+        }
+
+        if (checkInInput && checkOutInput) {
+            const today = new Date();
+            const todayStr = formatDate(today);
+
+            // Set minimum dates
+            checkInInput.setAttribute('min', todayStr);
+            checkOutInput.setAttribute('min', todayStr);
+
+            // Set default checkout to tomorrow if check-in is today
+            checkInInput.addEventListener("change", function () {
+                const selectedCheckIn = new Date(checkInInput.value);
+
+                if (!isNaN(selectedCheckIn)) {
+                    // Set checkout date to checkin + 1 day
+                    const nextDay = new Date(selectedCheckIn);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    const nextDayStr = formatDate(nextDay);
+
+                    checkOutInput.value = nextDayStr;
+                    checkOutInput.setAttribute("min", nextDayStr);
+                }
+            });
+        }
+    });
+</script>
+{% endblock%}

@@ -1,0 +1,46 @@
+<script>
+    function toggleFare(flightId) {
+        const div = document.getElementById('fare-' + flightId);
+        if (!div) return;
+
+        const isVisible = div.style.display === 'flex' || div.style.display === 'block';
+        div.style.display = isVisible ? 'none' : 'flex';
+        div.style.flexWrap = 'wrap';
+    }
+
+    function updatePrice(flightId, price, currency) {
+        const priceDisplay = document.getElementById('price-' + flightId);
+        if (priceDisplay) {
+            priceDisplay.textContent = price + ' ' + currency;
+        }
+
+        const fareContainer = document.getElementById('fare-' + flightId);
+        if (fareContainer) {
+            fareContainer.style.display = 'none';
+        }
+    }
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", function (e) {
+        const selectedFlight = document.querySelector('input[name="depart_flight"]:checked');
+        if (!selectedFlight) {
+            alert("❗ Please select a flight.");
+            e.preventDefault();
+            return;
+        }
+
+        const flightId = selectedFlight.value;
+        const fareInputs = document.querySelectorAll(`input[name="fare-${flightId}"]`);
+        const hasFareSelected = Array.from(fareInputs).some(fare => fare.checked);
+
+        if (!hasFareSelected) {
+            alert("❗ Please select a fare for the selected flight.");
+            e.preventDefault();
+        }
+    });
+});
+</script>

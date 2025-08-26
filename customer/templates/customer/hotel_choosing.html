@@ -1,0 +1,660 @@
+{% extends 'account/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.choose-container {
+  margin-left:160px;
+  margin-top:30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 1200px;
+}
+
+#hotel-name {
+  color: #007bff;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.hotel-container {
+  display: flex;
+  gap: 30px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.left-section {
+  width: 100%;
+}
+
+.main-image {
+  width: 100%;
+  height:400px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+  align-items: center;
+}
+
+.thumbnails img {
+  width: 80px;
+  height: 60px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.thumbnails img:hover {
+  transform: scale(1.05);
+}
+
+.view-link {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #2563eb;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 12px;
+}
+
+.view-link:hover {
+  background: #1e40af;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  gap: 20px;
+}
+
+.review-box {
+  background: #f0fdf4;
+  padding: 15px 20px;
+  border-left: 5px solid #10b981;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.rating-score {
+  font-size: 26px;
+  font-weight: bold;
+  color: #059669;
+  margin-bottom: 5px;
+}
+
+.location-box {
+  flex: 1.2;
+  min-width: 220px;
+  background: #eef6f8;
+  border-left: 5px solid #3b82f6;
+  padding: 15px 20px;
+  border-radius: 8px;
+}
+
+.location-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.location-icon {
+  width: 37px;
+  height: 30px;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: bold;
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.limited-offer {
+  flex: 1;
+  min-width: 220px;
+  background: #fff4e6;
+  border-left: 5px solid #fb923c;
+  padding: 15px 20px;
+  border-radius: 8px;
+}
+
+.badge {
+  background: #f97316;
+  color: white;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+
+</style>
+<style>
+/* Container for hotel facilities */
+.hotel-container {
+  width: 100%;
+  padding: 30px;
+  background-color: #fff;
+  box-sizing: border-box;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 40px;
+}
+
+.facilities h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.facility-item {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  transition: box-shadow 0.3s ease;
+}
+
+.facility-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.facility-item h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #007bff;
+}
+
+.facility-item p {
+  margin: 0;
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
+}
+
+</style>
+<style>
+.room-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+  background-color: #fff;
+}
+
+.room-table th,
+.room-table td {
+  padding: 12px;
+  border: 1px solid #ccc;
+  text-align: left;
+  vertical-align: top;
+}
+
+.room-photos {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.room-photos img {
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.room-amenities li::before {
+  content: "\2022";
+  color: #007bff;
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+}
+
+.book-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.book-button:hover {
+  background-color: #0056b3;
+}
+
+/* Modal Styles */
+.image-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.image-modal img {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.image-modal span {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+<style>
+    .hotel-policies {
+        width: 100%;
+        padding: 30px;
+        background-color: #fff;
+        box-sizing: border-box;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        margin-top: 30px;
+    }
+    .hotel-policies h3{
+        font-size:20px;
+        font-weight:700;
+        color:#1919cd;
+        text-align:center;
+        margin-bottom:15px;
+    }
+      .hotel-policies p{
+        margin-bottom:8px;
+    }
+    .hotel-review{
+        width: 100%;
+        padding: 30px;
+        background-color: #fff;
+        box-sizing: border-box;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        margin-top: 30px;
+        margin-bottom: 100px;
+    }
+     .hotel-review h3{
+        font-size:20px;
+        font-weight:700;
+        color:#1919cd;
+        text-align:center;
+        margin-bottom:15px;
+    }
+    .warning-message {
+    color: #d32f2f;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .book-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  .book-button:hover {
+    background-color: #0056b3;
+  }
+  label[for^="rooms_"] {
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  select.rooms-select {
+    padding: 4px 8px;
+    font-size: 1rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+  }
+</style>
+<div class="choose-container">
+    <div style=" color: #007bff; padding: 20px; text-align: center;">
+        <h1 style="margin: 0;" id="hotel-name">{{ hotelinfo.name }}</h1>
+    </div>
+    <div class="hotel-container" style="display: flex; gap: 30px; background-color: white; padding: 30px;">
+        <div class="left-section">
+            {% if hotelinfo.hotelphotos.first %}
+                <img src="{{ hotelinfo.hotelphotos.first.image.url }}" alt="Main Image" class="main-image">
+            {% else %}
+                <img src="{% static 'images/no_image_available.jpg' %}" alt="No Image" class="main-image">
+            {% endif %}
+            <div class="thumbnails">
+                {% for thumb in hotelinfo.hotelphotos.all %}
+                    <img src="{{ thumb.image.url }}" alt="Thumbnail">
+                {% empty %}
+                    <p>No additional photos available.</p>
+                {% endfor %}
+                <div><a href="{% url 'customer:gallery' hotelinfo.id %}" style="margin-left: 31px;color: #162e59;text-decoration-line: underline;">View All</a></div>
+            </div>
+            <div class="info-row">
+                <div class="review-box">
+                    <div class="rating-score">{{ average_rating }}</div>
+                    <p>Excellent ({{review_count}} ratings)</p>
+                </div>
+                <div class="location-box">
+               <div class="location-header">
+                  <a href="{{ hotelinfo.map_link }}"><img src="https://imgak.mmtcdn.com/pwa_v3/pwa_hotel_assets/map-icon-dtls.png" alt="Location" class="location-icon"></a>
+                  <h4>{{ hotelinfo.city }}</h4>
+               </div>
+               <p>{{ hotelinfo.address }}</p>
+               <a href="{{ hotelinfo.map_link }}">See on Map</a>
+            </div>
+                <div class="limited-offer">
+                    <span class="badge">Limited Time Offer</span>
+                    <p>Special discount available on this property. Book by Tomorrow!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hotel-container" style="padding: 30px;">
+        <div class="facilities" style="width: 100%;">
+            <h2>Hotel Facilities</h2>
+            {% if facilities %}
+                <div class="facility-grid">
+                    {% if facilities.bathroom %}
+                    <div class="facility-item"><div><h4>Bathroom</h4><p>{{ facilities.bathroom }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.bedroom %}
+                    <div class="facility-item"><div><h4>Bedroom</h4><p>{{ facilities.bedroom }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.kitchen %}
+                    <div class="facility-item"><div><h4>Kitchen</h4><p>{{ facilities.kitchen }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.living_area %}
+                    <div class="facility-item"><div><h4>Living Area</h4><p>{{ facilities.living_area }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.media_and_technology %}
+                    <div class="facility-item"><div><h4>Media & Tech</h4><p>{{ facilities.media_and_technology }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.internet %}
+                    <div class="facility-item"><div><h4>Internet</h4><p>{{ facilities.internet }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.parking %}
+                    <div class="facility-item"><div><h4>Parking</h4><p>{{ facilities.parking }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.services %}
+                    <div class="facility-item"><div><h4>Services</h4><p>{{ facilities.services }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.safety %}
+                    <div class="facility-item"><div><h4>Safety</h4><p>{{ facilities.safety }}</p></div></div>
+                    {% endif %}
+                    {% if facilities.general %}
+                    <div class="facility-item"><div><h4>General</h4><p>{{ facilities.general }}</p></div></div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p>No facility details provided.</p>
+            {% endif %}
+        </div>
+    </div>
+
+     <table class="room-table">
+      <thead>
+        <tr>
+          <th>Photos</th>
+          <th>Type</th>
+          <th>Capacity</th>
+          <th>Amenities</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for room in rooms %}
+        <tr>
+          <td>
+            {% if room.roomphoto_set.all %}
+            <div class="room-photos">
+              {% for photo in room.roomphoto_set.all %}
+                <img src="{{ photo.image.url }}" alt="{{ photo.caption }}" class="zoomable">
+              {% endfor %}
+            </div>
+            {% else %}
+            No photos available.
+            {% endif %}
+              <a href="{% url 'customer:room_gallery' room.id %}" style="color: #2196F3;text-decoration-line: underline;">View All</a>
+          </td>
+          <td>{{ room.room_type }}</td>
+          <td>{{ room.capacity }} guests</td>
+          <td>
+            <ul class="room-amenities">
+              <li>{{ room.internet_amenities }}</li>
+              <li>{{ room.bedroom_amenities }}</li>
+              <li>{{ room.entertainment_amenities }}</li>
+              <li>{{ room.food_drink_amenities }}</li>
+              <li>{{ room.other_amenities }}</li>
+              <li>{{ room.bathroom_amenities }}</li>
+            </ul>
+          </td>
+          <td>
+      <span style="text-decoration: line-through; color: #888;">₹3,299</span> ₹{{ room.price }}<br>
+      <small>+ 10% Taxes & Fees</small>
+    </td>
+    <td>
+        {% if guests > room.capacity %}
+          <div class="warning-message">
+            Number of guests exceeds room capacity.<br>
+            Please select more than one room.
+          </div>
+        {% endif %}
+        <form method="get" action="{% url 'customer:room_booking_detail' room.id %}">
+            <input type="hidden" name="total_price" id="total_price_input_{{ room.id }}" value="{{ room.price }}">
+            <input type="hidden" name="nights" value="{{ nights }}">
+            <input type="hidden" name="room_price" value="{{ room.price }}">
+            <input type="hidden" name="tax_amount" id="tax_input_{{ room.id }}" value="0">
+          <label for="rooms_{{ room.id }}">Rooms:</label>
+          <select name="rooms" id="rooms_{{ room.id }}" class="rooms-select" data-price="{{ room.price }}" data-nights="{{ nights }}" data-capacity="{{ room.capacity }}">
+            {% for i in "123456789"|make_list %}
+              <option value="{{ i }}">{{ i }}</option>
+            {% endfor %}
+          </select>
+          <div style="margin-top: 8px;">
+            <div>Price: ₹<span id="subtotal_{{ room.id }}">{{ room.price }}</span></div>
+            <div>+ Tax ({{ tax_percent }}%): ₹<span id="tax_{{ room.id }}">0</span></div>
+            <div><strong>Total Price: ₹<span id="total_price_{{ room.id }}">{{ room.price }}</span></strong></div>
+          </div>
+          <button type="submit" class="book-button">Book Now</button>
+        </form>
+      </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="hotel-policies" style="padding: 30px;">
+        <div class="facilities" style="width: 100%;">
+            <h3>Hotel Policies</h3>
+            {% if policies %}
+                <p><strong>Check-in:</strong> {{ policies.check_in_time }}</p>
+                <p><strong>Check-out:</strong> {{ policies.check_out_time }}</p>
+                <p><strong>Cancellation:</strong> {{ policies.cancellation_policy }}</p>
+                <p><strong>Other Policies:</strong> {{ policies.other_policies }}</p>
+            {% else %}
+                <p>No policy details available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hotel-review" style="padding: 30px;">
+        <div class="facilities" style="width: 100%;">
+            <h3>Guest Reviews</h3>
+            {% for review in reviews %}
+                <div style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+                    <strong>{{ review.user.name }}</strong> - <span>{{ review.rating }}⭐</span>
+                    <p>{{ review.comment }}</p>
+                    <small>{{ review.created_at|date:"F j, Y" }}</small>
+                </div>
+            {% empty %}
+                <p>No reviews yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+<div id="imageModal" class="modal" onclick="closeModal()">
+  <span class="modal-close"></span>
+  <img class="modal-content" id="modalImage">
+</div>
+</div>
+<div id="imageModalRoom" class="image-modal">
+  <span onclick="closeModalRoom()">&times;</span>
+  <img id="modalImageRoom" src="" alt="Zoomed Image">
+</div>
+
+<script>
+    function openModal(src) {
+        document.getElementById('modalImage').src = src;
+        document.getElementById('imageModal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+    }
+</script>
+ <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mainImage = document.querySelector('.main-image');
+            const thumbnails = document.querySelectorAll('.thumbnails img');
+
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', function () {
+                    mainImage.src = this.src;
+                });
+            });
+        });
+    </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const zoomableImages = document.querySelectorAll(".zoomable");
+  const modal = document.getElementById("imageModalRoom");
+  const modalImg = document.getElementById("modalImageRoom");
+
+  zoomableImages.forEach(img => {
+    img.addEventListener("click", function () {
+      modal.style.display = "block";
+      modalImg.src = this.src;
+    });
+  });
+});
+
+function closeModalRoom() {
+  document.getElementById("imageModalRoom").style.display = "none";
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const taxPercent = {{ tax_percent|default:0 }};
+  const selects = document.querySelectorAll(".rooms-select");
+
+  function updatePrice(select) {
+    const price = parseFloat(select.dataset.price);
+    const nights = parseInt(select.dataset.nights) || 1;
+    const rooms = parseInt(select.value) || 1;
+
+    const subtotal = price * nights * rooms;
+    const taxAmount = subtotal * (taxPercent / 100);
+    const total = subtotal + taxAmount;
+
+    const roomId = select.id.split('_')[1];
+
+    const subtotalElem = document.getElementById("subtotal_" + roomId);
+    const taxElem = document.getElementById("tax_" + roomId);
+    const totalElem = document.getElementById("total_price_" + roomId);
+    const totalInput = document.getElementById("total_price_input_" + roomId);
+
+    const taxInput = document.getElementById("tax_input_" + roomId);
+
+    if (taxInput) taxInput.value = taxAmount.toFixed(2);
+    if (totalInput) totalInput.value = total.toFixed(2);
+    if (subtotalElem) subtotalElem.textContent = subtotal.toLocaleString('en-IN', {maximumFractionDigits: 2});
+    if (taxElem) taxElem.textContent = taxAmount.toLocaleString('en-IN', {maximumFractionDigits: 2});
+    if (totalElem) totalElem.textContent = total.toLocaleString('en-IN', {maximumFractionDigits: 2});
+
+  }
+  selects.forEach(select => {
+    // Update price on change
+    select.addEventListener("change", function () {
+      updatePrice(this);
+    });
+
+    // Update price once on page load
+    updatePrice(select);
+  });
+});
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const forms = document.querySelectorAll("form");
+
+  forms.forEach(form => {
+    form.addEventListener("submit", function (e) {
+      const select = form.querySelector("select[name='rooms']");
+      const roomsSelected = parseInt(select.value);
+      const roomCapacity = parseInt(select.dataset.capacity);
+      const guests = parseInt("{{ guests|default:1 }}");  // Django injects guests count
+
+      const totalCapacity = roomCapacity * roomsSelected;
+
+      if (guests > totalCapacity) {
+        e.preventDefault();
+        alert(`You selected ${roomsSelected} room(s) with capacity ${roomCapacity} per room.\n\nBut you have ${guests} guest(s), which exceeds total capacity (${totalCapacity}).\n\nPlease select more rooms or a room with higher capacity.`);
+      }
+    });
+  });
+});
+</script>
+
+
+{%endblock%}
